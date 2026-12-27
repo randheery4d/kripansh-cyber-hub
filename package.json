@@ -1,0 +1,28 @@
+{
+  "name": "kripansh-cyber-hub",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Kripansh Cyber Hub & Stationary — Bilingual Digital Service Center, Govt Information Portal, Auto/Manual Update Engine & RBAC Admin Dashboard",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "build:static": "node scripts/build-static.js",
+    "seed": "node -e \"import('./backend/db.js').then(m => { m.initDatabase(); console.log('Database initialized and seeded.'); })\"",
+    "fetch-updates": "node -e \"import('./backend/db.js').then(async ({ initDatabase }) => { initDatabase(); const { runAutomaticUpdateCycle } = await import('./backend/scheduled-updates/engine.js'); console.log(await runAutomaticUpdateCycle({ triggeredBy: 'cli' })); })\"",
+    "test": "node scripts/verify.js"
+  },
+  "keywords": [
+    "kripansh-cyber-hub",
+    "darbhanga",
+    "bihar-rtps",
+    "lnmu-updates",
+    "govt-jobs-portal",
+    "supabase-ready"
+  ],
+  "author": "Randheer Suman <1rksuman2@gmail.com>",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

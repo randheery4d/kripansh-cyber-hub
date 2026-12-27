@@ -1,0 +1,18 @@
+# Sensitive local credentials, SQLite databases & user uploads (NEVER commit!)
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Dependencies & OS / Editor files
+node_modules/
+npm-debug.log*
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Ignore nested blank GitHub Desktop folder inside workspace
+कृपांष Cyber Hub & Stationary/

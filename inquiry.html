@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Inquiry | Kripansh Cyber Hub &amp; Stationary — Darbhanga</title>
+  <meta name="description" content="Submit a secure service inquiry or WhatsApp request to Kripansh Cyber Hub &amp; Stationary (8178054916) in Darbhanga, Bihar.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="inquiry">
+  <div id="site-header-mount"></div>
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <h1>Customer Inquiry &amp; Service Guidance</h1>
+        <p>Submit your inquiry securely and get immediate WhatsApp support (8178054916) on required documents &amp; transparent charges.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-grid">
+        <div class="panel-card">
+          <span class="section-tag">Safe &amp; Transparent</span>
+          <h2 class="section-title" style="font-size:1.45rem;">How Your Inquiry Works</h2>
+          <div class="privacy-alert" style="margin:14px 0;">
+            🔒 <strong>Safety Notice:</strong> Do NOT enter Aadhaar numbers, PAN numbers, passwords, or OTPs in this online form. Our system blocks sensitive numbers automatically for your safety.
+          </div>
+          <ul class="vertical-timeline">
+            <li><span class="vstep-num">1</span><span>Submit your contact info and required service below.</span></li>
+            <li><span class="vstep-num">2</span><span>Receive an instant <strong>KCH Reference ID</strong> saved securely in our system.</span></li>
+            <li><span class="vstep-num">3</span><span>Click the pre-filled <strong>WhatsApp (8178054916)</strong> button or wait for our desk to reach out via your preferred contact method.</span></li>
+          </ul>
+        </div>
+
+        <div class="panel-card">
+          <form id="customer-inquiry-form" class="form-grid" novalidate>
+            <input type="text" id="inq-hp" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="form-grid form-grid-2">
+              <div class="form-field"><label for="inq-name">Full Name *</label><input id="inq-name" type="text" required minlength="2" maxlength="80" placeholder="Enter your full name"></div>
+              <div class="form-field"><label for="inq-mobile">Mobile Number *</label><input id="inq-mobile" type="tel" required pattern="[6-9][0-9]{9}" maxlength="13" placeholder="10-digit Indian mobile"></div>
+            </div>
+            <div class="form-grid form-grid-2">
+              <div class="form-field"><label for="inq-email">Email (Optional)</label><input id="inq-email" type="email" maxlength="160" placeholder="example@email.com"></div>
+              <div class="form-field">
+                <label for="inq-method">Preferred Contact Method *</label>
+                <select id="inq-method" required>
+                  <option value="WhatsApp">WhatsApp (8178054916)</option>
+                  <option value="Phone Call">Phone Call</option>
+                  <option value="Email">Email</option>
+                  <option value="Walk-In Center Visit">Walk-In Center Visit</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid form-grid-2">
+              <div class="form-field">
+                <label for="inq-category">Service Category *</label>
+                <select id="inq-category" required>
+                  <option value="">Select Category</option>
+                  <option value="Identity Services">A. Identity Services</option>
+                  <option value="Bihar RTPS & Certificates">B. Bihar RTPS &amp; Certificates</option>
+                  <option value="Education Services">C. Education Services</option>
+                  <option value="Government Jobs">D. Government Jobs</option>
+                  <option value="Transport">E. Transport</option>
+                  <option value="Financial & Public Services">F. Financial &amp; Public Services</option>
+                  <option value="Bihar Services">G. Bihar Services</option>
+                  <option value="Cyber Cafe Services">H. Cyber Cafe, Design &amp; Stationery</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="inq-service">Service Name *</label>
+                <input id="inq-service" list="inq-service-suggestions" required maxlength="140" placeholder="Select or type service name">
+                <datalist id="inq-service-suggestions"></datalist>
+              </div>
+            </div>
+            <div class="form-field"><label for="inq-message">Message / Details</label><textarea id="inq-message" rows="4" maxlength="1200" placeholder="Write your question or requirement..."></textarea></div>
+            <div id="inquiry-feedback" class="hidden" aria-live="polite"></div>
+            <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

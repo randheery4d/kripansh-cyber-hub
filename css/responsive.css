@@ -1,0 +1,97 @@
+/* ==========================================================================
+   KRIPANSH CYBER HUB & STATIONARY — RESPONSIVE BREAKPOINTS
+   Mobile Phones (Android/iPhone), Tablets, Laptops & Wide Desktops
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 62px;
+  }
+  .fee-split {
+    grid-template-columns: 1fr;
+  }
+  .card-meta-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-yellow-pill,
+  .hero-hours-white-card {
+    justify-self: stretch;
+  }
+  .hero-dock-wrap {
+    margin-bottom: -14px;
+  }
+}
+
+@media (min-width: 640px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-dock-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hero-trust-badges {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hero-trust-item:not(:last-child) {
+    border-right: 1px solid #cbd5e1;
+  }
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (min-width: 768px) {
+  .timeline-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .mobile-floating-bar {
+    display: none;
+  }
+  .floating-whatsapp {
+    display: inline-flex;
+    bottom: 22px;
+    right: 22px;
+  }
+}
+
+@media (min-width: 900px) {
+  .split-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .checklist-banner {
+    grid-template-columns: 1.05fr 1.25fr;
+    align-items: center;
+    padding: 32px;
+  }
+  .hero-bottom-row {
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 960px) {
+  .header-search {
+    display: block;
+  }
+  .hamburger-btn {
+    display: none;
+  }
+  .header-nav-wrap {
+    display: flex;
+  }
+  .header-phone-pill {
+    display: inline-flex;
+  }
+  .hero-grid {
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 36px;
+  }
+  .hero-search-mobile {
+    display: none;
+  }
+  .hero-dock-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+  }
+}

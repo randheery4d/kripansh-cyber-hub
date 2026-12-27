@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Kripansh Cyber Hub &amp; Stationary</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body" data-admin-page="login">
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../assets/logo/logo.svg" alt="Kripansh Logo" width="42" height="42">
+        <div class="brand-text">
+          <span class="brand-hindi hindi">कृपांष Cyber Hub — Admin Login</span>
+          <span class="brand-title">Secure Administrator Portal</span>
+        </div>
+      </a>
+      <a class="btn btn-outline btn-sm" href="../index.html">← Back to Website</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="max-width:450px;">
+      <div class="panel-card">
+        <span class="section-tag">Protected Route • RBAC Security</span>
+        <h1 class="section-title" style="font-size:1.5rem; margin-bottom:8px;">Administrator Sign In</h1>
+        <p style="font-size:0.86rem; color:var(--grey-700); margin-bottom:16px;">
+          Credentials are never stored in frontend JavaScript. First-run bootstrap password is saved locally on the server in <code>data/.admin-bootstrap.txt</code>.
+        </p>
+        <form id="admin-login-form" class="form-grid" novalidate>
+          <div class="form-field"><label for="login-username">Username</label><input id="login-username" type="text" required autocomplete="username" placeholder="admin"></div>
+          <div class="form-field"><label for="login-password">Password</label><input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter password"></div>
+          <div id="login-error" class="error-box hidden" role="alert"></div>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

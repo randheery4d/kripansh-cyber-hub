@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" fill="none" role="img" aria-label="Kripansh Cyber Hub Digital Process and Document Architecture">
+  <defs>
+    <linearGradient id="bg-card" x1="0" y1="0" x2="560" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EBF3FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="navy-panel" x1="80" y1="50" x2="420" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A244D"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="528" height="408" rx="28" fill="url(#bg-card)" stroke="#BFDBFE" stroke-width="2"/>
+  <rect x="58" y="46" width="386" height="278" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="58" y="46" width="386" height="44" rx="18" fill="url(#navy-panel)"/>
+  <rect x="58" y="72" width="386" height="18" fill="url(#navy-panel)"/>
+  <circle cx="82" cy="68" r="5" fill="#93C5FD"/>
+  <circle cx="99" cy="68" r="5" fill="#60A5FA"/>
+  <circle cx="116" cy="68" r="5" fill="#F59E0B"/>
+  <rect x="142" y="61" width="220" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.22"/>
+
+  <!-- Blue Document Card 1 -->
+  <rect x="80" y="110" width="164" height="86" rx="12" fill="#F4F8FF" stroke="#DBEAFE"/>
+  <rect x="94" y="124" width="34" height="34" rx="9" fill="#1D4ED8"/>
+  <path d="M104 141L109 146L119 136" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="138" y="128" width="88" height="9" rx="4.5" fill="#0A244D"/>
+  <rect x="138" y="144" width="66" height="7" rx="3.5" fill="#64748B" fill-opacity="0.5"/>
+  <rect x="94" y="170" width="136" height="14" rx="7" fill="#DBEAFE"/>
+
+  <!-- Mint Verification Card 2 -->
+  <rect x="260" y="110" width="164" height="86" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <rect x="274" y="124" width="34" height="34" rx="9" fill="#047857"/>
+  <rect x="283" y="133" width="16" height="16" rx="3" stroke="#FFFFFF" stroke-width="2"/>
+  <rect x="318" y="128" width="88" height="9" rx="4.5" fill="#065F46"/>
+  <rect x="318" y="144" width="72" height="7" rx="3.5" fill="#047857" fill-opacity="0.5"/>
+  <rect x="274" y="170" width="136" height="14" rx="7" fill="#D1FAE5"/>
+
+  <!-- Timeline Connector Strip -->
+  <rect x="80" y="214" width="344" height="86" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <line x1="120" y1="248" x2="384" y2="248" stroke="#93C5FD" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle cx="120" cy="248" r="14" fill="#1D4ED8"/>
+  <circle cx="208" cy="248" r="14" fill="#1D4ED8"/>
+  <circle cx="296" cy="248" r="14" fill="#1D4ED8"/>
+  <circle cx="384" cy="248" r="14" fill="#059669"/>
+  <text x="120" y="253" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700">1</text>
+  <text x="208" y="253" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700">2</text>
+  <text x="296" y="253" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700">3</text>
+  <path d="M378 248L382 252L390 244" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="98" y="274" width="44" height="8" rx="4" fill="#CBD5E1"/>
+  <rect x="186" y="274" width="44" height="8" rx="4" fill="#CBD5E1"/>
+  <rect x="274" y="274" width="44" height="8" rx="4" fill="#CBD5E1"/>
+  <rect x="362" y="274" width="44" height="8" rx="4" fill="#A7F3D0"/>
+
+  <!-- Floating Verified Document Checklist -->
+  <rect x="312" y="262" width="212" height="140" rx="16" fill="#0A244D"/>
+  <rect x="330" y="280" width="96" height="10" rx="5" fill="#93C5FD"/>
+  <rect x="330" y="297" width="146" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.3"/>
+  <circle cx="339" cy="326" r="8" fill="#10B981"/>
+  <path d="M335 326L338 329L344 323" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <rect x="356" y="322" width="140" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.88"/>
+  <circle cx="339" cy="351" r="8" fill="#10B981"/>
+  <path d="M335 351L338 354L344 348" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <rect x="356" y="347" width="120" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.88"/>
+  <circle cx="339" cy="376" r="8" fill="#F59E0B"/>
+  <rect x="356" y="372" width="102" height="8" rx="4" fill="#FDE68A" fill-opacity="0.9"/>
+
+  <!-- Floating WhatsApp / Helpline Chip -->
+  <rect x="44" y="340" width="236" height="58" rx="14" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+  <circle cx="74" cy="369" r="16" fill="#DCFCE7"/>
+  <path d="M68 369H80M74 363V375" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="102" y="356" width="142" height="10" rx="5" fill="#0A244D"/>
+  <rect x="102" y="373" width="112" height="8" rx="4" fill="#1D4ED8" fill-opacity="0.55"/>
+</svg>

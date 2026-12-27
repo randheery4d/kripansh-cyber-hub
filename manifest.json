@@ -1,0 +1,17 @@
+{
+  "name": "Kripansh Cyber Hub & Stationary",
+  "short_name": "Kripansh Hub",
+  "description": "Digital Service Center, Bihar RTPS, Latest Govt Jobs, LNMU Updates, Printing & Stationery in Amapatti, Darbhanga, Bihar",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8ff",
+  "theme_color": "#0a244d",
+  "icons": [
+    {
+      "src": "assets/logo/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
