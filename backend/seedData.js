@@ -1,5 +1,5 @@
 /**
- * Verified bilingual seed dataset for Kripansh Cyber Hub & Stationary.
+ * Verified bilingual seed dataset for Kripyansh Cyber Hub & Stationary.
  * Every official portal URL, date, vacancy count, and source was verified from official portals.
  * Strictly zero fabricated vacancies, deadlines, or results.
  */
@@ -20,7 +20,7 @@ export const SEED_SERVICES = [
     eligibility: 'Indian citizens, students, and entities eligible for Income Tax PAN.',
     requiredDocs: ['Aadhaar Card (mobile-linked preferred)', '2 Passport Size Photos', 'DOB & Address Proof', 'Existing PAN Copy (for correction)'],
     processSteps: [
-      'Select fresh PAN (Form 49A) or Correction/Reprint form at Kripansh Cyber Hub.',
+      'Select fresh PAN (Form 49A) or Correction/Reprint form at Kripyansh Cyber Hub.',
       'Verify exact spelling against Aadhaar & 10th marksheet.',
       'Complete filing on official Protean/UTIITSL portal and pay official fee.',
       'Collect acknowledgement slip to track e-PAN & physical card.'
@@ -1539,7 +1539,7 @@ export const SEED_SERVICES = [
       'Hand over printed application & fee receipt.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Cyber Hub Service Desk',
+    officialPortalName: 'Kripyansh Cyber Hub Service Desk',
     govtFee: 'Actual Portal Fee (if applicable)',
     centerCharge: 'Transparent form filling rate at counter',
     turnaroundTime: '15–30 minutes',
@@ -1560,7 +1560,7 @@ export const SEED_SERVICES = [
       'Complete OTR verification & hand over reference print.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Cyber Hub Service Desk',
+    officialPortalName: 'Kripyansh Cyber Hub Service Desk',
     govtFee: 'Free / Per Portal',
     centerCharge: 'Nominal registration charge',
     turnaroundTime: '15 minutes',
@@ -1728,7 +1728,7 @@ export const SEED_SERVICES = [
       'Proofread together & receive PDF + printouts.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Creative Desk',
+    officialPortalName: 'Kripyansh Creative Desk',
     govtFee: 'Not applicable',
     centerCharge: 'Fixed resume design rate',
     turnaroundTime: '20–30 minutes',
@@ -1749,7 +1749,7 @@ export const SEED_SERVICES = [
       'Approve proof & receive HD PDF + glossy print.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Creative Desk',
+    officialPortalName: 'Kripyansh Creative Desk',
     govtFee: 'Not applicable',
     centerCharge: 'Fixed biodata package',
     turnaroundTime: '20–30 minutes',
@@ -1770,7 +1770,7 @@ export const SEED_SERVICES = [
       'Receive digital WhatsApp E-card / print-ready file.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Creative Studio',
+    officialPortalName: 'Kripyansh Creative Studio',
     govtFee: 'Not applicable',
     centerCharge: 'Custom quote confirmed upfront',
     turnaroundTime: 'Same day / 24 hours',
@@ -1791,7 +1791,7 @@ export const SEED_SERVICES = [
       'Approve proof & export press-ready file.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Creative Studio',
+    officialPortalName: 'Kripyansh Creative Studio',
     govtFee: 'Not applicable',
     centerCharge: 'Transparent per-design rate',
     turnaroundTime: 'Same day',
@@ -1812,7 +1812,7 @@ export const SEED_SERVICES = [
       'Deliver print-ready PDF & WhatsApp JPG.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Creative Studio',
+    officialPortalName: 'Kripyansh Creative Studio',
     govtFee: 'Not applicable',
     centerCharge: 'Transparent design rate',
     turnaroundTime: 'Same day',
@@ -1833,7 +1833,7 @@ export const SEED_SERVICES = [
       'Review proof & deliver press/WhatsApp files.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Creative Studio',
+    officialPortalName: 'Kripyansh Creative Studio',
     govtFee: 'Not applicable',
     centerCharge: 'Custom design package',
     turnaroundTime: 'Same day',
@@ -1854,7 +1854,7 @@ export const SEED_SERVICES = [
       'Deliver crisp PNG/JPG.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Creative Studio',
+    officialPortalName: 'Kripyansh Creative Studio',
     govtFee: 'Not applicable',
     centerCharge: 'Per-graphic or bundle rate',
     turnaroundTime: 'Same day',
@@ -1875,7 +1875,7 @@ export const SEED_SERVICES = [
       'Deliver HD file or glossy photo prints.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Photo Lab',
+    officialPortalName: 'Kripyansh Photo Lab',
     govtFee: 'Not applicable',
     centerCharge: 'Transparent per-photo charge',
     turnaroundTime: '15–45 minutes',
@@ -1896,7 +1896,7 @@ export const SEED_SERVICES = [
       'Deliver Full HD / 4K master on pendrive.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Video Studio',
+    officialPortalName: 'Kripyansh Video Studio',
     govtFee: 'Not applicable',
     centerCharge: 'Package rate confirmed upfront',
     turnaroundTime: '3–7 days',
@@ -1917,7 +1917,7 @@ export const SEED_SERVICES = [
       'Share preview & export 1080p/4K master.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Video Studio',
+    officialPortalName: 'Kripyansh Video Studio',
     govtFee: 'Not applicable',
     centerCharge: 'Custom reel/teaser rate',
     turnaroundTime: '2–5 days',
@@ -1938,7 +1938,7 @@ export const SEED_SERVICES = [
       'Export optimized MP4 for YouTube/Instagram.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Video Studio',
+    officialPortalName: 'Kripyansh Video Studio',
     govtFee: 'Not applicable',
     centerCharge: 'Project quote confirmed upfront',
     turnaroundTime: '1–3 days',
@@ -1954,12 +1954,12 @@ export const SEED_SERVICES = [
     eligibility: 'Students, offices & families in Amapatti, Darbhanga.',
     requiredDocs: ['Walk-in purchase at store counter'],
     processSteps: [
-      'Visit Kripansh Cyber Hub & Stationary store.',
+      'Visit Kripyansh Cyber Hub & Stationary store.',
       'Bundle exam folders, pens & clipboards with printouts.',
       'Fair student-friendly retail pricing.'
     ],
     officialUrl: '',
-    officialPortalName: 'Kripansh Stationary Store',
+    officialPortalName: 'Kripyansh Stationary Store',
     govtFee: 'Not applicable',
     centerCharge: 'Transparent retail MRP / student rates',
     turnaroundTime: 'Instant walk-in',
@@ -1988,7 +1988,7 @@ export const SEED_NOTIFICATIONS = [
     selectionProcess: 'Prelims (General Studies) → Mains Exam → Document Verification',
     eligibility: 'Graduates; supersedes earlier Advt. 87/2025.',
     requiredDocs: ['Graduation Marksheet & Degree', '10th Certificate', 'Aadhaar Card', 'Bihar Domicile & NCL/EWS/Caste', 'Live Photo & Signatures'],
-    instructions: 'Closing within 5 days (31 Dec 2026)! Visit Kripansh Cyber Hub today for error-free filing.',
+    instructions: 'Closing within 5 days (31 Dec 2026)! Visit Kripyansh Cyber Hub today for error-free filing.',
     status: 'Closing Soon',
     approvalStatus: 'Published',
     officialApplyUrl: 'https://bpsconline.bihar.gov.in',
@@ -2314,7 +2314,7 @@ export const SEED_NOTIFICATIONS = [
     advtNumber: 'BSEB Results',
     examOrResultDate: 'Annual & Compartmental Scorecards',
     requiredDocs: ['BSEB Roll Code & Roll Number'],
-    instructions: 'Print clean colour web marksheet at Kripansh Cyber Hub.',
+    instructions: 'Print clean colour web marksheet at Kripyansh Cyber Hub.',
     status: 'Result Declared',
     approvalStatus: 'Published',
     officialApplyUrl: 'https://result.biharboardonline.org',
@@ -2468,7 +2468,7 @@ export const SEED_NOTIFICATIONS = [
     lastDate: '2027-02-26',
     examOrResultDate: 'Inter Practical: Jan 11–21 | Inter Theory: Feb 1–12 | Matric: Feb 17–26, 2027',
     requiredDocs: ['Admit Card, School ID & Transparent Exam Stationery'],
-    instructions: 'Shifts: 9:30 AM–12:45 PM & 2:00 PM–5:15 PM (15 min cool-off). Print time table & buy exam kits at Kripansh Stationary.',
+    instructions: 'Shifts: 9:30 AM–12:45 PM & 2:00 PM–5:15 PM (15 min cool-off). Print time table & buy exam kits at Kripyansh Stationary.',
     status: 'Active',
     approvalStatus: 'Published',
     officialApplyUrl: 'https://biharboardonline.bihar.gov.in',
@@ -2568,7 +2568,7 @@ export const SEED_NOTIFICATIONS = [
     applicationFee: 'Free',
     eligibility: 'Bihar students (12th pass for BSCC up to ₹4 Lakh loan; 10th pass for KYP training).',
     requiredDocs: ['10th/12th Marksheet', 'Admission & Fee Structure', 'Aadhaar, PAN, Residence, Income', 'Co-applicant KYC'],
-    instructions: 'Visit Kripansh Cyber Hub for complete MNSSBY online filing & DRCC verification file.',
+    instructions: 'Visit Kripyansh Cyber Hub for complete MNSSBY online filing & DRCC verification file.',
     status: 'Active',
     approvalStatus: 'Published',
     officialApplyUrl: 'https://www.7nishchay-yuvaupmission.bihar.gov.in',
@@ -2605,7 +2605,7 @@ export const SEED_NOTIFICATIONS = [
 
 export const SEED_ANNOUNCEMENTS = [
   {
-    title: 'BPSC AEDO (Advt. 16/2026 — 935 Posts) closing 31 Dec 2026! Visit Kripansh Cyber Hub today for accurate online filing.',
+    title: 'BPSC AEDO (Advt. 16/2026 — 935 Posts) closing 31 Dec 2026! Visit Kripyansh Cyber Hub today for accurate online filing.',
     titleHi: 'BPSC AEDO (विज्ञापन 16/2026 — 935 पद) की अंतिम तिथि 31 दिसंबर 2026 है — आज ही त्रुटि-रहित आवेदन कराएं।',
     badge: 'CLOSING SOON',
     linkUrl: 'https://bpsconline.bihar.gov.in',
@@ -2781,18 +2781,82 @@ export const SEED_UPDATE_SOURCES = [
 ];
 
 export const SEED_SETTINGS = {
-  businessNameHindi: 'कृपांष Cyber Hub & Stationary',
-  businessNameEnglish: 'Kripansh Cyber Hub & Stationary',
+  businessNameHindi: 'कृपयंश Cyber Hub & Stationary',
+  businessNameEnglish: 'Kripyansh Cyber Hub & Stationary',
   directorName: 'Randheer Suman',
+  founderRole: 'Founder & Director · Kripyansh Cyber Hub',
+  founderRoleHi: 'संस्थापक एवं निदेशक · कृपयंश साइबर हब',
+  founderBio: 'Randheer Suman is a student, graphics designer and web developer with an interest in digital technology, creative design and online services. He is the Founder & Director of Kripyansh Cyber Hub & Stationary, focused on providing digital assistance and creative services.',
+  founderBioHi: 'रणधीर सुमन एक छात्र, ग्राफिक्स डिज़ाइनर और वेब डेवलपर हैं जिनकी डिजिटल तकनीक, क्रिएटिव डिज़ाइन और ऑनलाइन सेवाओं में विशेष रुचि है। वे कृपयंश Cyber Hub & Stationary के संस्थापक एवं निदेशक हैं और डिजिटल सहायता व क्रिएटिव सेवाएं प्रदान करने पर केंद्रित हैं।',
+  founderEducation: 'B.Sc. Chemistry Student',
+  founderEducationHi: 'बी.एससी. रसायन विज्ञान (Chemistry) छात्र',
+  founderSkills: 'Graphic Design · Web Development · Video Editing · Digital Services',
   address: 'Amapatti, Darbhanga, Bihar, India – 846009',
   primaryPhone: '9643992254',
   secondaryPhone: '8178054916',
   whatsappNumber: '8178054916',
   email: '1rksuman2@gmail.com',
   businessHours: 'Monday to Sunday: 9:00 AM – 9:00 PM',
-  defaultWhatsappGreeting: 'नमस्ते, मुझे Kripansh Cyber Hub & Stationary से ऑनलाइन सेवा के संबंध में जानकारी चाहिए।',
+  defaultWhatsappGreeting: 'नमस्ते, मुझे Kripyansh Cyber Hub & Stationary से ऑनलाइन सेवा के संबंध में जानकारी चाहिए।',
   autoExpireDeadlines: 'true'
 };
+
+export const SEED_SOCIAL_LINKS = [
+  {
+    platformName: 'YouTube',
+    platformKey: 'youtube',
+    handleText: '@randheersumanvlogs',
+    profileUrl: 'https://www.youtube.com/@randheersumanvlogs',
+    badgeColor: '#FF0000',
+    sortOrder: 1,
+    isActive: 1
+  },
+  {
+    platformName: 'Instagram',
+    platformKey: 'instagram',
+    handleText: '@randheer_y4d',
+    profileUrl: 'https://www.instagram.com/randheer_y4d/',
+    badgeColor: '#E4405F',
+    sortOrder: 2,
+    isActive: 1
+  },
+  {
+    platformName: 'Facebook',
+    platformKey: 'facebook',
+    handleText: 'Add Facebook Profile URL',
+    profileUrl: '',
+    badgeColor: '#1877F2',
+    sortOrder: 3,
+    isActive: 0
+  },
+  {
+    platformName: 'LinkedIn',
+    platformKey: 'linkedin',
+    handleText: 'Add LinkedIn Profile URL',
+    profileUrl: '',
+    badgeColor: '#0A66C2',
+    sortOrder: 4,
+    isActive: 0
+  },
+  {
+    platformName: 'Telegram',
+    platformKey: 'telegram',
+    handleText: 'Add Telegram Username/URL',
+    profileUrl: '',
+    badgeColor: '#26A5E4',
+    sortOrder: 5,
+    isActive: 0
+  },
+  {
+    platformName: 'Website',
+    platformKey: 'website',
+    handleText: 'Kripyansh Cyber Hub Portal',
+    profileUrl: 'https://randheery4d.github.io/kripansh-cyber-hub/',
+    badgeColor: '#0D6EFD',
+    sortOrder: 6,
+    isActive: 1
+  }
+];
 
 export const SEED_GALLERY = [
   {

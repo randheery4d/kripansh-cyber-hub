@@ -1,5 +1,5 @@
 -- ============================================================================
--- Kripansh Cyber Hub & Stationary — Supabase Row Level Security (RLS) Policies
+-- Kripyansh Cyber Hub & Stationary — Supabase Row Level Security (RLS) Policies
 -- Enforces least-privilege access across public visitors and RBAC admins.
 -- ============================================================================
 
@@ -12,6 +12,7 @@ ALTER TABLE public.update_sources ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.gallery_items ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.social_links ENABLE ROW LEVEL SECURITY;
 
 -- Helper function: checks if logged-in user holds one of the allowed active roles
 CREATE OR REPLACE FUNCTION public.has_admin_role(allowed_roles TEXT[])
@@ -138,6 +139,16 @@ CREATE POLICY "public_read_active_gallery" ON public.gallery_items
   USING (status = 'Active');
 
 CREATE POLICY "editor_manage_gallery" ON public.gallery_items
+  FOR ALL TO authenticated
+  USING (public.has_admin_role(ARRAY['super_admin', 'editor']))
+  WITH CHECK (public.has_admin_role(ARRAY['super_admin', 'editor']));
+
+-- Social Media Links Plugin: public reads active links with URLs; super_admin & editor manage
+CREATE POLICY "public_read_active_social_links" ON public.social_links
+  FOR SELECT TO anon, authenticated
+  USING (is_active = TRUE AND profile_url <> '');
+
+CREATE POLICY "editor_manage_social_links" ON public.social_links
   FOR ALL TO authenticated
   USING (public.has_admin_role(ARRAY['super_admin', 'editor']))
   WITH CHECK (public.has_admin_role(ARRAY['super_admin', 'editor']));

@@ -1,7 +1,7 @@
 @echo off
-title Kripansh Cyber Hub & Stationary - Local Server
+title Kripyansh Cyber Hub & Stationary - Local Server
 cd /d "%~dp0"
-echo Starting Kripansh Cyber Hub & Stationary server at http://127.0.0.1:3000/index.html ...
+echo Starting Kripyansh Cyber Hub & Stationary server at http://127.0.0.1:3000/index.html ...
 start "" /min cmd /c "node backend/server.js"
 timeout /t 2 /nobreak >nul
 start "" "http://127.0.0.1:3000/index.html"

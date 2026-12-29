@@ -24,12 +24,13 @@ try {
     services: dbRepo.listServices({ includeInactive: false }),
     notifications: dbRepo.listNotifications({ approvalStatus: 'Published' }),
     announcements: dbRepo.listAnnouncements({ includeExpired: false }),
-    gallery: dbRepo.listGallery({ includeInactive: false })
+    gallery: dbRepo.listGallery({ includeInactive: false }),
+    socialLinks: dbRepo.listSocialLinks({ includeInactive: false })
   };
 
   fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2), 'utf8');
   console.log(
-    `[STATIC BUILD] Wrote ${OUT_PATH} (${payload.services.length} services, ${payload.notifications.length} notifications, ${payload.gallery.length} gallery photos).`
+    `[STATIC BUILD] Wrote ${OUT_PATH} (${payload.services.length} services, ${payload.notifications.length} notifications, ${payload.gallery.length} gallery photos, ${payload.socialLinks.length} active social links).`
   );
 } finally {
   if (prevEnvPass === undefined) delete process.env.ADMIN_PASSWORD;

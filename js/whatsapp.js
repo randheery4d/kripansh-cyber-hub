@@ -1,11 +1,11 @@
 /**
- * Kripansh Cyber Hub & Stationary — Official WhatsApp Click-to-Chat Module
+ * Kripyansh Cyber Hub & Stationary — Official WhatsApp Click-to-Chat Module
  * Official WhatsApp Number: 8178054916
  */
 
 export const OFFICIAL_WHATSAPP_NUMBER = '918178054916';
 export const DEFAULT_HINDI_WA_MSG =
-  'नमस्ते, मुझे Kripansh Cyber Hub & Stationary से ऑनलाइन सेवा के संबंध में जानकारी चाहिए।';
+  'नमस्ते, मुझे Kripyansh Cyber Hub & Stationary से ऑनलाइन सेवा के संबंध में जानकारी चाहिए।';
 
 export function buildWhatsappUrl(message = DEFAULT_HINDI_WA_MSG) {
   return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -14,8 +14,8 @@ export function buildWhatsappUrl(message = DEFAULT_HINDI_WA_MSG) {
 export function buildServiceWhatsappUrl(serviceTitle, lang = 'en') {
   const msg =
     lang === 'hi'
-      ? `नमस्ते, मुझे Kripansh Cyber Hub & Stationary से "${serviceTitle}" सेवा के संबंध में जानकारी और आवश्यक दस्तावेजों की सूची चाहिए।`
-      : `Hello Kripansh Cyber Hub & Stationary, I need information and required documents details for "${serviceTitle}".`;
+      ? `नमस्ते, मुझे Kripyansh Cyber Hub & Stationary से "${serviceTitle}" सेवा के संबंध में जानकारी और आवश्यक दस्तावेजों की सूची चाहिए।`
+      : `Hello Kripyansh Cyber Hub & Stationary, I need information and required documents details for "${serviceTitle}".`;
   return buildWhatsappUrl(msg);
 }
 

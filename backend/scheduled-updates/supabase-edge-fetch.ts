@@ -39,7 +39,7 @@ Deno.serve(async (_req) => {
     if (!src.feed_url || !isOfficialDomain(src.feed_url)) continue;
     try {
       const resp = await fetch(src.feed_url, {
-        headers: { 'User-Agent': 'KripanshCyberHubBot/2.0' }
+        headers: { 'User-Agent': 'KripyanshCyberHubBot/2.0' }
       });
       if (!resp.ok) continue;
       const xml = await resp.text();

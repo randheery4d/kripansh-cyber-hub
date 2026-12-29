@@ -1,5 +1,5 @@
 /**
- * Kripansh Cyber Hub & Stationary — Shared Public Layout & Page Controllers
+ * Kripyansh Cyber Hub & Stationary — Shared Public Layout & Page Controllers
  */
 import { getLang, setLang, t, applyTranslations } from './language.js';
 import { mountFloatingWhatsapp, buildWhatsappUrl, DEFAULT_HINDI_WA_MSG } from './whatsapp.js';
@@ -11,12 +11,14 @@ const PORTAL = {
   notifications: [],
   announcements: [],
   gallery: [],
+  socialLinks: [],
   settings: {}
 };
 
 const NAV_ITEMS = [
   { href: 'index.html', key: 'navHome', page: 'home' },
   { href: 'about.html', key: 'navAbout', page: 'about' },
+  { href: 'profile.html', key: 'navProfile', page: 'profile' },
   { href: 'services.html', key: 'navServices', page: 'services' },
   { href: 'jobs.html', key: 'navJobs', page: 'jobs' },
   { href: 'upcoming-jobs.html', key: 'navUpcoming', page: 'upcoming-jobs' },
@@ -161,9 +163,9 @@ function mountHeaderAndFooter(activePage) {
       <header class="site-header">
         <div class="container header-main">
           <a class="brand" href="index.html">
-            <img class="brand-logo" src="assets/logo/logo.svg" alt="Kripansh Cyber Hub & Stationary Logo" width="48" height="48">
+            <img class="brand-logo" src="assets/logo/logo.svg" alt="Kripyansh Cyber Hub & Stationary Logo" width="48" height="48">
             <div class="brand-text">
-              <span class="brand-hindi hindi">कृपांष CYBER HUB</span>
+              <span class="brand-hindi hindi">कृपयंश CYBER HUB</span>
               <span class="brand-title">DIGITAL SERVICE CENTER &amp; STATIONARY</span>
               <span class="brand-sub">Online Services | Fast | Reliable | Your Digital Partner</span>
             </div>
@@ -195,7 +197,11 @@ function mountHeaderAndFooter(activePage) {
                 <a class="nav-link ${activePage === 'gallery' ? 'active' : ''}" href="gallery.html" data-i18n="navGallery">${escapeHtml(t('navGallery'))}</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link ${activePage === 'about' ? 'active' : ''}" href="about.html" data-i18n="navAbout">${escapeHtml(t('navAbout'))}</a>
+                <button type="button" class="nav-link ${activePage === 'about' || activePage === 'profile' ? 'active' : ''}" data-dropdown-toggle aria-expanded="false">
+                  <span data-i18n="navAbout">${escapeHtml(t('navAbout'))}</span>
+                  <span aria-hidden="true">▾</span>
+                </button>
+                <div class="nav-dropdown-menu">${buildDropLinks(['about', 'profile'])}</div>
               </li>
               <li class="nav-item">
                 <a class="nav-link ${activePage === 'contact' ? 'active' : ''}" href="contact.html" data-i18n="navContact">${escapeHtml(t('navContact'))}</a>
@@ -219,7 +225,7 @@ function mountHeaderAndFooter(activePage) {
         <div class="mobile-drawer-panel">
           <div class="mobile-drawer-header">
             <div>
-              <strong class="hindi" style="color:var(--blue-600); display:block;">कृपांष Cyber Hub</strong>
+              <strong class="hindi" style="color:var(--blue-600); display:block;">कृपयंश Cyber Hub</strong>
               <small style="color:var(--grey-500);">Amapatti, Darbhanga – 846009</small>
             </div>
             <button type="button" class="btn btn-outline btn-sm" id="mobile-menu-close">✕</button>
@@ -267,14 +273,14 @@ function mountHeaderAndFooter(activePage) {
           <div class="footer-grid">
             <div>
               <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-                <img src="assets/logo/logo.svg" alt="Kripansh Cyber Hub Logo" width="40" height="40">
+                <img src="assets/logo/logo.svg" alt="Kripyansh Cyber Hub Logo" width="40" height="40">
                 <div>
-                  <strong style="color:#fff; display:block;">Kripansh Cyber Hub &amp; Stationary</strong>
-                  <span class="hindi" style="font-size:0.82rem; color:#93c5fd;">कृपांष Cyber Hub &amp; Stationary</span>
+                  <strong style="color:#fff; display:block;">Kripyansh Cyber Hub &amp; Stationary</strong>
+                  <span class="hindi" style="font-size:0.82rem; color:#93c5fd;">कृपयंश Cyber Hub &amp; Stationary</span>
                 </div>
               </div>
               <p style="font-size:0.84rem; margin:0;">
-                Director: <strong>Randheer Suman</strong><br>
+                Director: <a class="founder-inline-link" href="profile.html">Randheer Suman</a><br>
                 Amapatti, Darbhanga, Bihar, India – 846009<br>
                 Mobile: 9643992254, 8178054916<br>
                 WhatsApp: 8178054916<br>
@@ -313,7 +319,7 @@ function mountHeaderAndFooter(activePage) {
                 <li><a href="privacy.html" data-i18n="privacyPolicy">${escapeHtml(t('privacyPolicy'))}</a></li>
                 <li><a href="terms.html" data-i18n="termsConditions">${escapeHtml(t('termsConditions'))}</a></li>
                 <li><a href="disclaimer.html" data-i18n="disclaimerPage">${escapeHtml(t('disclaimerPage'))}</a></li>
-                <li><a href="contact.html">Contact Us</a> &amp; <a href="inquiry.html">Customer Inquiry</a></li>
+                <li><a href="profile.html" data-i18n="navProfile">${escapeHtml(t('navProfile'))}</a> • <a href="contact.html">Contact Us</a></li>
                 <li><a href="sitemap.xml">XML Sitemap</a></li>
                 <li><a href="admin/index.html" data-i18n="adminLogin">${escapeHtml(t('adminLogin'))}</a></li>
               </ul>
@@ -326,7 +332,7 @@ function mountHeaderAndFooter(activePage) {
           </div>
 
           <div class="footer-bottom">
-            <span>© ${new Date().getFullYear()} Kripansh Cyber Hub &amp; Stationary (Randheer Suman). All rights reserved.</span>
+            <span>© ${new Date().getFullYear()} Kripyansh Cyber Hub &amp; Stationary (Randheer Suman). All rights reserved.</span>
             <span>Cyber Cafe &amp; Digital Service Center in Amapatti, Darbhanga, Bihar – 846009</span>
           </div>
         </div>
@@ -435,7 +441,7 @@ function renderTicker() {
   if (!el) return;
   const lang = getLang();
   if (!PORTAL.announcements.length) {
-    el.innerHTML = '<span class="ticker-item">Kripansh Cyber Hub &amp; Stationary — Amapatti, Darbhanga (846009)</span>';
+    el.innerHTML = '<span class="ticker-item">Kripyansh Cyber Hub &amp; Stationary — Amapatti, Darbhanga (846009)</span>';
     return;
   }
   const itemsHtml = PORTAL.announcements
@@ -488,7 +494,7 @@ function openNotificationModal(n) {
   `;
 
   document.getElementById('modal-footer').innerHTML = `
-    <a class="btn btn-whatsapp btn-sm" href="${escapeHtml(buildWhatsappUrl(`Hello Kripansh Cyber Hub, I need help with: ${n.title}`))}" target="_blank" rel="noopener noreferrer">WhatsApp (8178054916)</a>
+    <a class="btn btn-whatsapp btn-sm" href="${escapeHtml(buildWhatsappUrl(`Hello Kripyansh Cyber Hub, I need help with: ${n.title}`))}" target="_blank" rel="noopener noreferrer">WhatsApp (8178054916)</a>
     <a class="btn btn-accent btn-sm" href="inquiry.html?service=${encodeURIComponent(n.title)}">Get Form Assistance</a>
     ${pdfHref ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(pdfHref)}" target="_blank" rel="noopener noreferrer">Official PDF ↗</a>` : ''}
     ${applyHref ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(applyHref)}" target="_blank" rel="noopener noreferrer">Official Portal ↗</a>` : ''}
@@ -599,12 +605,12 @@ function bindInquiryForm(formId, feedbackId, isQuickContact = false) {
     }
 
     const renderSuccess = (ref, viaBackend) => {
-      const waText = `नमस्ते, मैंने Kripansh Cyber Hub पर Inquiry भेजी है।\nRef: ${ref}\nName: ${payload.customerName}\nMobile: ${normalizedMobile}\nService: ${payload.serviceRequired}\nMessage: ${payload.message || '-'}`;
+      const waText = `नमस्ते, मैंने Kripyansh Cyber Hub पर Inquiry भेजी है।\nRef: ${ref}\nName: ${payload.customerName}\nMobile: ${normalizedMobile}\nService: ${payload.serviceRequired}\nMessage: ${payload.message || '-'}`;
       const mailSubject = encodeURIComponent(`Inquiry ${ref}: ${payload.serviceRequired}`);
       const mailBody = encodeURIComponent(`Name: ${payload.customerName}\nMobile: ${normalizedMobile}\nService: ${payload.serviceRequired}\nMessage: ${payload.message || '-'}`);
       fb.className = 'success-box';
       fb.innerHTML = `
-        <div>${viaBackend ? 'Inquiry saved securely!' : 'Ready to send directly to Kripansh Cyber Hub!'} Reference ID: <strong>${escapeHtml(ref)}</strong></div>
+        <div>${viaBackend ? 'Inquiry saved securely!' : 'Ready to send directly to Kripyansh Cyber Hub!'} Reference ID: <strong>${escapeHtml(ref)}</strong></div>
         <div style="font-size:0.85rem;">Our desk will assist you via ${escapeHtml(payload.preferredContactMethod)}. Send on WhatsApp or Email now:</div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
           <a class="btn btn-whatsapp btn-sm" href="${escapeHtml(buildWhatsappUrl(waText))}" target="_blank" rel="noopener noreferrer">Send on WhatsApp (8178054916) ↗</a>
@@ -638,6 +644,92 @@ function bindInquiryForm(formId, feedbackId, isQuickContact = false) {
       renderSuccess(ref, false);
     }
   });
+}
+
+function getSocialIconSvg(platformKey) {
+  const k = String(platformKey || 'custom').toLowerCase();
+  const icons = {
+    youtube: '<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor" stroke="none"/>',
+    instagram: '<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>',
+    facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+    telegram: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    website: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    whatsapp: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+    x: '<path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/>',
+    github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>'
+  };
+  const body = icons[k] || icons.website;
+  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+}
+
+function safeHexColor(raw) {
+  return /^#[0-9a-fA-F]{6}$/.test(String(raw || '')) ? raw : '#0D6EFD';
+}
+
+function renderFounderProfileSection({ showViewBtn = true } = {}) {
+  const mount = document.getElementById('founder-profile-mount');
+  if (!mount) return;
+  const lang = getLang();
+  const s = PORTAL.settings || {};
+
+  const name = s.directorName || 'Randheer Suman';
+  const role = lang === 'hi' && s.founderRoleHi ? s.founderRoleHi : (s.founderRole || 'Founder & Director · Kripyansh Cyber Hub');
+  const bio = lang === 'hi' && s.founderBioHi
+    ? s.founderBioHi
+    : (s.founderBio || 'Randheer Suman is a student, graphics designer and web developer with an interest in digital technology, creative design and online services. He is the Founder & Director of Kripyansh Cyber Hub & Stationary, focused on providing digital assistance and creative services.');
+  const education = lang === 'hi' && s.founderEducationHi ? s.founderEducationHi : (s.founderEducation || 'B.Sc. Chemistry Student');
+  const skillsRaw = s.founderSkills || 'Graphic Design · Web Development · Video Editing · Digital Services';
+  const skillsList = skillsRaw.split(/·|,|\|/).map((x) => x.trim()).filter(Boolean);
+
+  const activeSocials = (PORTAL.socialLinks || []).filter((item) => item.isActive && safeUrl(item.profileUrl, false));
+  const socialHtml = activeSocials.length
+    ? activeSocials.map((item) => {
+        const href = safeUrl(item.profileUrl, false);
+        const color = safeHexColor(item.badgeColor);
+        return `
+          <a class="social-btn" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">
+            <span class="social-icon-pill" style="background:${escapeHtml(color)};">${getSocialIconSvg(item.platformKey)}</span>
+            <span class="social-btn-info">
+              <span class="social-btn-name">${escapeHtml(item.platformName)}</span>
+              <span class="social-btn-handle">${escapeHtml(item.handleText || 'Open Profile ↗')}</span>
+            </span>
+          </a>
+        `;
+      }).join('')
+    : '<p style="margin:0; font-size:0.86rem; color:var(--grey-500);">Social profile links can be added from Admin Dashboard → Founder Profile &amp; Social Links.</p>';
+
+  mount.innerHTML = `
+    <div class="profile-card">
+      <div class="profile-header-row">
+        <div class="profile-identity">
+          <div class="profile-avatar" aria-hidden="true">RS</div>
+          <div>
+            <span class="section-tag" style="margin-bottom:4px;" data-i18n="secProfileTag">${escapeHtml(t('secProfileTag'))}</span>
+            <h2 class="profile-name">${escapeHtml(name)}</h2>
+            <p class="profile-role ${lang === 'hi' ? 'hindi' : ''}">${escapeHtml(role)}</p>
+          </div>
+        </div>
+        ${showViewBtn ? `<a class="btn btn-primary btn-sm" href="profile.html" data-i18n="viewProfileBtn">${escapeHtml(t('viewProfileBtn'))}</a>` : ''}
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 6px; font-size:0.95rem; color:var(--navy-900);">Biography</h3>
+        <p class="profile-bio-text ${lang === 'hi' ? 'hindi' : ''}">${escapeHtml(bio)}</p>
+      </div>
+
+      <div class="profile-meta-pills">
+        <span class="card-cat-badge">🎓 <strong>${escapeHtml(t('educationLabel'))}:</strong> ${escapeHtml(education)}</span>
+        <span style="font-size:0.82rem; font-weight:800; color:var(--navy-900); margin-left:4px;">${escapeHtml(t('skillsLabel'))}:</span>
+        ${skillsList.map((sk) => `<span class="profile-skill-chip">${escapeHtml(sk)}</span>`).join('')}
+      </div>
+
+      <div>
+        <h3 class="social-connect-title" data-i18n="connectRandheer">${escapeHtml(t('connectRandheer'))}</h3>
+        <div class="social-links-grid">${socialHtml}</div>
+      </div>
+    </div>
+  `;
 }
 
 function initGalleryBrowser(gridId, tabsId, searchInputId = '') {
@@ -707,7 +799,16 @@ function initPageController(page) {
       eduGrid.innerHTML = edu.map((e) => renderNotificationCard(e, false)).join('');
     }
     initGalleryBrowser('home-gallery-grid', 'home-gallery-tabs');
+    renderFounderProfileSection({ showViewBtn: true });
     bindInquiryForm('customer-inquiry-form', 'inquiry-feedback', false);
+  }
+
+  if (page === 'about') {
+    renderFounderProfileSection({ showViewBtn: true });
+  }
+
+  if (page === 'profile') {
+    renderFounderProfileSection({ showViewBtn: false });
   }
 
   if (page === 'gallery') {
@@ -1021,6 +1122,7 @@ async function bootstrap() {
     PORTAL.notifications = data.notifications || [];
     PORTAL.announcements = data.announcements || [];
     PORTAL.gallery = data.gallery || [];
+    PORTAL.socialLinks = data.socialLinks || [];
     PORTAL.settings = data.settings || {};
   };
 

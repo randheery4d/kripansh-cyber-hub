@@ -152,7 +152,7 @@ export async function runAutomaticUpdateCycle({
       const resp = await fetch(src.feedUrl, {
         method: 'GET',
         headers: {
-          'User-Agent': 'KripanshCyberHubBot/2.0 (+https://kripansh-cyber-hub.local; official-feed-reader)',
+          'User-Agent': 'KripyanshCyberHubBot/2.0 (+https://kripansh-cyber-hub.local; official-feed-reader)',
           Accept: 'application/rss+xml, application/atom+xml, application/xml, application/json, text/xml'
         },
         signal: controller.signal

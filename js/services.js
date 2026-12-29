@@ -1,5 +1,5 @@
 /**
- * Kripansh Cyber Hub & Stationary — Service Directory & Modal Renderer
+ * Kripyansh Cyber Hub & Stationary — Service Directory & Modal Renderer
  */
 import { getLang, t } from './language.js';
 import { buildServiceWhatsappUrl } from './whatsapp.js';
@@ -91,7 +91,7 @@ export function openServiceModal(svc) {
 
   document.getElementById('modal-badge').textContent = `${svc.categoryCode}. ${svc.categoryName}`;
   document.getElementById('modal-title').textContent = title;
-  document.getElementById('modal-subtitle').textContent = svc.officialPortalName || 'Kripansh Cyber Hub & Stationary';
+  document.getElementById('modal-subtitle').textContent = svc.officialPortalName || 'Kripyansh Cyber Hub & Stationary';
 
   const docsHtml = (svc.requiredDocs || []).map((d) => `<li>${escapeHtml(d)}</li>`).join('');
   const stepsHtml = (svc.processSteps || [])

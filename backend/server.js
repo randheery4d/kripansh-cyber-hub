@@ -19,7 +19,8 @@ import {
   validateInquiryPayload,
   validateNotificationPayload,
   validateServicePayload,
-  validateGalleryPayload
+  validateGalleryPayload,
+  validateSocialLinkPayload
 } from './validators.js';
 import { runAutomaticUpdateCycle } from './scheduled-updates/engine.js';
 
@@ -66,6 +67,7 @@ const PUBLIC_ROOT_ALLOWLIST = new Set([
   'video-editing.html',
   'contact.html',
   'gallery.html',
+  'profile.html',
   'inquiry.html',
   'privacy.html',
   'terms.html',
@@ -295,7 +297,15 @@ export function createAppServer({ enableScheduler = true } = {}) {
             services: dbRepo.listServices({ includeInactive: false }),
             notifications: dbRepo.listNotifications({ approvalStatus: 'Published' }),
             announcements: dbRepo.listAnnouncements({ includeExpired: false }),
-            gallery: dbRepo.listGallery({ includeInactive: false })
+            gallery: dbRepo.listGallery({ includeInactive: false }),
+            socialLinks: dbRepo.listSocialLinks({ includeInactive: false })
+          });
+          return;
+        }
+
+        if (pathname === '/api/social-links' && method === 'GET') {
+          sendJson(res, 200, {
+            socialLinks: dbRepo.listSocialLinks({ includeInactive: false })
           });
           return;
         }
@@ -468,6 +478,7 @@ export function createAppServer({ enableScheduler = true } = {}) {
               announcements: dbRepo.listAnnouncements({ includeExpired: true }),
               inquiries: dbRepo.listInquiries({ status: 'All' }),
               gallery: dbRepo.listGallery({ includeInactive: true }),
+              socialLinks: dbRepo.listSocialLinks({ includeInactive: true }),
               sources: dbRepo.listUpdateSources(),
               updateSources: dbRepo.listUpdateSources(),
               settings: dbRepo.getSettings(),
@@ -784,6 +795,44 @@ export function createAppServer({ enableScheduler = true } = {}) {
             }
           }
 
+          // Social Media Links Plugin CRUD
+          if (pathname === '/api/admin/social-links' && method === 'POST') {
+            if (!hasRole(session.role, [ROLES.SUPER_ADMIN, ROLES.EDITOR])) {
+              sendJson(res, 403, { error: 'Editor role required.' });
+              return;
+            }
+            const v = validateSocialLinkPayload(await readJsonBody(req));
+            if (!v.valid) { sendJson(res, 400, { error: v.errors[0] }); return; }
+            const created = dbRepo.createSocialLink(v.data);
+            dbRepo.logAudit(session.admin_id, 'CREATE_SOCIAL_LINK', 'social_link', created.id, created.platformName, ip);
+            sendJson(res, 201, { ok: true, socialLink: created });
+            return;
+          }
+
+          const socialMatch = /^\/api\/admin\/social-links\/(\d+)$/.exec(pathname);
+          if (socialMatch) {
+            if (!hasRole(session.role, [ROLES.SUPER_ADMIN, ROLES.EDITOR])) {
+              sendJson(res, 403, { error: 'Editor role required.' });
+              return;
+            }
+            const id = Number.parseInt(socialMatch[1], 10);
+            if (method === 'PUT') {
+              const v = validateSocialLinkPayload(await readJsonBody(req));
+              if (!v.valid) { sendJson(res, 400, { error: v.errors[0] }); return; }
+              const updated = dbRepo.updateSocialLink(id, v.data);
+              if (!updated) { sendJson(res, 404, { error: 'Social link not found' }); return; }
+              dbRepo.logAudit(session.admin_id, 'UPDATE_SOCIAL_LINK', 'social_link', id, updated.platformName, ip);
+              sendJson(res, 200, { ok: true, socialLink: updated });
+              return;
+            }
+            if (method === 'DELETE') {
+              if (!dbRepo.deleteSocialLink(id)) { sendJson(res, 404, { error: 'Social link not found' }); return; }
+              dbRepo.logAudit(session.admin_id, 'DELETE_SOCIAL_LINK', 'social_link', id, '', ip);
+              sendJson(res, 200, { ok: true });
+              return;
+            }
+          }
+
           // Settings (Super Admin Only)
           if (pathname === '/api/admin/settings' && method === 'PUT') {
             if (!hasRole(session.role, [ROLES.SUPER_ADMIN])) {
@@ -898,7 +947,7 @@ if (isMain) {
   const server = createAppServer({ enableScheduler: true });
   server.listen(CONFIG.port, CONFIG.host, () => {
     console.log(`\n==================================================================`);
-    console.log(`  Kripansh Cyber Hub & Stationary — Production Portal Running`);
+    console.log(`  Kripyansh Cyber Hub & Stationary — Production Portal Running`);
     console.log(`  Public Portal  : http://${CONFIG.host}:${CONFIG.port}/index.html`);
     console.log(`  Admin Login    : http://${CONFIG.host}:${CONFIG.port}/admin/index.html`);
     console.log(`  WhatsApp Desk  : 8178054916 | Phone: 9643992254`);

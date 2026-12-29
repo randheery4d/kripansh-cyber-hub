@@ -43,9 +43,9 @@ try {
     '/scholarships.html', '/schemes.html', '/bihar-services.html', '/university-updates.html',
     '/lnmu-updates.html', '/certificates.html', '/online-assistance.html',
     '/printing-stationery.html', '/graphic-designing.html', '/video-editing.html',
-    '/gallery.html', '/contact.html', '/inquiry.html', '/privacy.html', '/terms.html', '/disclaimer.html',
+    '/gallery.html', '/profile.html', '/contact.html', '/inquiry.html', '/privacy.html', '/terms.html', '/disclaimer.html',
     '/admin/index.html', '/admin/dashboard.html', '/admin/jobs.html', '/admin/admissions.html',
-    '/admin/results.html', '/admin/scholarships.html', '/admin/services.html', '/admin/gallery.html',
+    '/admin/results.html', '/admin/scholarships.html', '/admin/services.html', '/admin/gallery.html', '/admin/social.html',
     '/admin/updates.html', '/admin/inquiries.html', '/admin/settings.html',
     '/css/style.css', '/css/responsive.css', '/css/admin.css',
     '/js/main.js', '/js/language.js', '/js/whatsapp.js', '/js/services.js', '/js/search.js', '/js/admin.js',
@@ -89,7 +89,11 @@ try {
   const snap = await request(baseUrl, '/assets/data/portal-snapshot.json');
   assert.equal(snap.status, 200);
   assert.ok(snap.json.services.length >= 90 && snap.json.gallery.length >= 9, 'Static fallback snapshot incomplete');
-  console.log(`  [PASS] /api/portal-data returned ${portal.json.services.length} services, ${galApi.json.gallery.length} gallery photos & static snapshot verified.`);
+  assert.ok(Array.isArray(portal.json.socialLinks) && portal.json.socialLinks.length >= 3, 'Expected >= 3 active social links');
+  assert.ok(Array.isArray(snap.json.socialLinks) && snap.json.socialLinks.length >= 3, 'Static snapshot missing socialLinks');
+  const socialApi = await request(baseUrl, '/api/social-links');
+  assert.equal(socialApi.status, 200);
+  console.log(`  [PASS] /api/portal-data returned ${portal.json.services.length} services, ${galApi.json.gallery.length} gallery photos, ${socialApi.json.socialLinks.length} social links & snapshot.`);
 
   // 4. Test Inquiry Validation, Honeypot & Sensitive Data Protection
   const badMobile = await request(baseUrl, '/api/inquiries', {
@@ -398,6 +402,53 @@ try {
   });
   assert.equal(delGal.status, 200);
   console.log('  [PASS] Gallery image upload magic-byte check, serving & gallery CRUD verified.');
+
+  // 8c. Social Media Links Plugin CRUD + XSS Protection
+  const badSocial = await request(baseUrl, '/api/admin/social-links', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: rawCookie, 'X-CSRF-Token': csrf },
+    body: JSON.stringify({ platformName: 'BadPlatform', profileUrl: 'javascript:alert(1)', isActive: true })
+  });
+  assert.equal(badSocial.status, 400);
+
+  const createdSocial = await request(baseUrl, '/api/admin/social-links', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: rawCookie, 'X-CSRF-Token': csrf },
+    body: JSON.stringify({
+      platformName: 'Threads',
+      platformKey: 'custom',
+      handleText: '@randheer_threads',
+      profileUrl: 'https://www.threads.net/@randheer_y4d',
+      badgeColor: '#0F172A',
+      sortOrder: 8,
+      isActive: true
+    })
+  });
+  assert.equal(createdSocial.status, 201);
+  const socialId = createdSocial.json.socialLink.id;
+  const socialAfterAdd = await request(baseUrl, '/api/social-links');
+  assert.ok(socialAfterAdd.json.socialLinks.some((s) => s.id === socialId && s.platformName === 'Threads'));
+
+  const updSocial = await request(baseUrl, `/api/admin/social-links/${socialId}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Cookie: rawCookie, 'X-CSRF-Token': csrf },
+    body: JSON.stringify({
+      platformName: 'Facebook',
+      platformKey: 'facebook',
+      handleText: '@randheer.fb',
+      profileUrl: 'https://www.facebook.com/randheer',
+      badgeColor: '#1877F2',
+      sortOrder: 3,
+      isActive: true
+    })
+  });
+  assert.equal(updSocial.status, 200);
+  const delSocial = await request(baseUrl, `/api/admin/social-links/${socialId}`, {
+    method: 'DELETE',
+    headers: { Cookie: rawCookie, 'X-CSRF-Token': csrf }
+  });
+  assert.equal(delSocial.status, 200);
+  console.log('  [PASS] Social Media Links Plugin CRUD & XSS URL guard verified.');
 
   const pwdChange = await request(baseUrl, '/api/auth/change-password', {
     method: 'POST',

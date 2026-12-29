@@ -10,7 +10,8 @@ import {
   SEED_ANNOUNCEMENTS,
   SEED_UPDATE_SOURCES,
   SEED_SETTINGS,
-  SEED_GALLERY
+  SEED_GALLERY,
+  SEED_SOCIAL_LINKS
 } from './seedData.js';
 
 let dbInstance = null;
@@ -220,6 +221,20 @@ export function initDatabase(customDbPath) {
       updated_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_gallery_status ON gallery_items(status, sort_order);
+
+    CREATE TABLE IF NOT EXISTS social_links (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      platform_name TEXT NOT NULL,
+      platform_key TEXT NOT NULL DEFAULT 'website',
+      handle_text TEXT NOT NULL DEFAULT '',
+      profile_url TEXT NOT NULL DEFAULT '',
+      badge_color TEXT NOT NULL DEFAULT '#0D6EFD',
+      sort_order INTEGER NOT NULL DEFAULT 10,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_social_active ON social_links(is_active, sort_order);
   `);
 
   dbInstance = db;
@@ -248,7 +263,7 @@ function seedInitialAdmin(db, customDbPath) {
 
   if (!customDbPath && !envPassword) {
     const note = [
-      'Kripansh Cyber Hub & Stationary — One-Time Initial Admin Credentials',
+      'Kripyansh Cyber Hub & Stationary — One-Time Initial Admin Credentials',
       '=====================================================================',
       `Username: ${username}`,
       `Role: ${ROLES.SUPER_ADMIN}`,
@@ -422,6 +437,27 @@ function seedInitialContent(db) {
       );
     }
   }
+
+  if (db.prepare('SELECT COUNT(*) AS c FROM social_links').get().c === 0) {
+    const stmt = db.prepare(`
+      INSERT INTO social_links (
+        platform_name, platform_key, handle_text, profile_url, badge_color, sort_order, is_active, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+    for (const item of SEED_SOCIAL_LINKS) {
+      stmt.run(
+        item.platformName,
+        item.platformKey || 'custom',
+        item.handleText || '',
+        item.profileUrl || '',
+        item.badgeColor || '#0D6EFD',
+        item.sortOrder || 10,
+        item.isActive ? 1 : 0,
+        ts,
+        ts
+      );
+    }
+  }
 }
 
 function mapService(row) {
@@ -554,6 +590,22 @@ function mapGalleryItem(row) {
     imageUrl: row.image_url,
     sortOrder: row.sort_order,
     status: row.status,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at
+  };
+}
+
+function mapSocialLink(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    platformName: row.platform_name,
+    platformKey: row.platform_key,
+    handleText: row.handle_text,
+    profileUrl: row.profile_url,
+    badgeColor: row.badge_color,
+    sortOrder: row.sort_order,
+    isActive: Boolean(row.is_active),
     createdAt: row.created_at,
     updatedAt: row.updated_at
   };
@@ -1082,7 +1134,8 @@ export const dbRepo = {
       publishedNotifications: db.prepare(`SELECT COUNT(*) AS c FROM notifications WHERE approval_status = 'Published'`).get().c,
       activeServices: db.prepare(`SELECT COUNT(*) AS c FROM services WHERE status = 'Active'`).get().c,
       activeAnnouncements: db.prepare(`SELECT COUNT(*) AS c FROM announcements WHERE status = 'Active'`).get().c,
-      galleryCount: db.prepare(`SELECT COUNT(*) AS c FROM gallery_items WHERE status = 'Active'`).get().c
+      galleryCount: db.prepare(`SELECT COUNT(*) AS c FROM gallery_items WHERE status = 'Active'`).get().c,
+      socialCount: db.prepare(`SELECT COUNT(*) AS c FROM social_links WHERE is_active = 1`).get().c
     };
   },
 
@@ -1156,6 +1209,66 @@ export const dbRepo = {
 
   deleteGalleryItem(id) {
     return getDb().prepare('DELETE FROM gallery_items WHERE id = ?').run(id).changes > 0;
+  },
+
+  // ---------- Social Media Links Plugin ----------
+  listSocialLinks({ includeInactive = false } = {}) {
+    const where = includeInactive ? '' : `WHERE is_active = 1 AND profile_url <> ''`;
+    return getDb()
+      .prepare(`SELECT * FROM social_links ${where} ORDER BY sort_order ASC, id ASC`)
+      .all()
+      .map(mapSocialLink);
+  },
+
+  createSocialLink(data) {
+    const db = getDb();
+    const ts = nowIso();
+    const res = db
+      .prepare(`
+        INSERT INTO social_links (
+          platform_name, platform_key, handle_text, profile_url, badge_color, sort_order, is_active, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `)
+      .run(
+        data.platformName,
+        data.platformKey || 'custom',
+        data.handleText || '',
+        data.profileUrl || '',
+        data.badgeColor || '#0D6EFD',
+        Number.isFinite(Number(data.sortOrder)) ? Number(data.sortOrder) : 10,
+        data.isActive ? 1 : 0,
+        ts,
+        ts
+      );
+    return mapSocialLink(db.prepare('SELECT * FROM social_links WHERE id = ?').get(res.lastInsertRowid));
+  },
+
+  updateSocialLink(id, data) {
+    const db = getDb();
+    const existing = db.prepare('SELECT * FROM social_links WHERE id = ?').get(id);
+    if (!existing) return null;
+    const ts = nowIso();
+    db.prepare(`
+      UPDATE social_links SET
+        platform_name = ?, platform_key = ?, handle_text = ?, profile_url = ?,
+        badge_color = ?, sort_order = ?, is_active = ?, updated_at = ?
+      WHERE id = ?
+    `).run(
+      data.platformName ?? existing.platform_name,
+      data.platformKey ?? existing.platform_key,
+      data.handleText ?? existing.handle_text,
+      data.profileUrl ?? existing.profile_url,
+      data.badgeColor ?? existing.badge_color,
+      Number.isFinite(Number(data.sortOrder)) ? Number(data.sortOrder) : existing.sort_order,
+      data.isActive !== undefined ? (data.isActive ? 1 : 0) : existing.is_active,
+      ts,
+      id
+    );
+    return mapSocialLink(db.prepare('SELECT * FROM social_links WHERE id = ?').get(id));
+  },
+
+  deleteSocialLink(id) {
+    return getDb().prepare('DELETE FROM social_links WHERE id = ?').run(id).changes > 0;
   },
 
   listAuditLogs(limit = 40) {

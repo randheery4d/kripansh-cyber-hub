@@ -1,5 +1,5 @@
 /**
- * Kripansh Cyber Hub & Stationary — Modular Secure Admin Dashboard Engine
+ * Kripyansh Cyber Hub & Stationary — Modular Secure Admin Dashboard Engine
  * Handles RBAC authentication, CSRF protection, full CRUD, PDF uploads,
  * Automatic Update Fetcher + Pending Review Queue, Inquiries & Settings.
  */
@@ -18,6 +18,7 @@ const ADMIN_NAV = [
   { href: 'scholarships.html', page: 'scholarships', label: 'Scholarships & Schemes' },
   { href: 'services.html', page: 'services', label: 'Manage Services (A–H)' },
   { href: 'gallery.html', page: 'gallery', label: 'Manage Gallery Photos' },
+  { href: 'social.html', page: 'social', label: 'Founder Profile & Social Links' },
   { href: 'updates.html', page: 'updates', label: 'Auto Updates, Pending & Ticker' },
   { href: 'inquiries.html', page: 'inquiries', label: 'Customer Inquiries' },
   { href: 'settings.html', page: 'settings', label: 'Website Settings & Security' }
@@ -79,9 +80,9 @@ function mountAdminShell(activePage) {
       <header class="site-header">
         <div class="container header-main">
           <a class="brand" href="../index.html">
-            <img class="brand-logo" src="../assets/logo/logo.svg" alt="Kripansh Logo" width="42" height="42">
+            <img class="brand-logo" src="../assets/logo/logo.svg" alt="Kripyansh Logo" width="42" height="42">
             <div class="brand-text">
-              <span class="brand-hindi hindi">कृपांष Cyber Hub — Admin</span>
+              <span class="brand-hindi hindi">कृपयंश Cyber Hub — Admin</span>
               <span class="brand-title">Portal Management System</span>
             </div>
           </a>
@@ -744,6 +745,191 @@ function renderPage(page) {
     });
   }
 
+  else if (page === 'social') {
+    const socialLinks = ADMIN.overview?.socialLinks || [];
+    const st = ADMIN.overview?.settings || {};
+    const presets = {
+      youtube: { name: 'YouTube', color: '#FF0000' },
+      instagram: { name: 'Instagram', color: '#E4405F' },
+      facebook: { name: 'Facebook', color: '#1877F2' },
+      linkedin: { name: 'LinkedIn', color: '#0A66C2' },
+      telegram: { name: 'Telegram', color: '#26A5E4' },
+      website: { name: 'Website', color: '#0D6EFD' },
+      whatsapp: { name: 'WhatsApp', color: '#16A34A' },
+      x: { name: 'X (Twitter)', color: '#0F172A' },
+      github: { name: 'GitHub', color: '#1E293B' },
+      custom: { name: '', color: '#0E4DA4' }
+    };
+
+    root.innerHTML = `
+      <div class="panel-card" style="margin-bottom:24px;">
+        <h2 style="margin:0 0 12px; font-size:1.25rem; color:var(--navy-900);">Randheer Suman — Personal Profile Content</h2>
+        <form id="fp-form" class="form-grid" novalidate>
+          <div class="form-grid form-grid-2">
+            <div class="form-field"><label for="fp-role">Role Title (English)</label><input id="fp-role" type="text" value="${escapeHtml(st.founderRole || 'Founder & Director · Kripyansh Cyber Hub')}"></div>
+            <div class="form-field"><label for="fp-edu">Education</label><input id="fp-edu" type="text" value="${escapeHtml(st.founderEducation || 'B.Sc. Chemistry Student')}"></div>
+          </div>
+          <div class="form-field"><label for="fp-skills">Skills (separated by · or comma)</label><input id="fp-skills" type="text" value="${escapeHtml(st.founderSkills || 'Graphic Design · Web Development · Video Editing · Digital Services')}"></div>
+          <div class="form-grid form-grid-2">
+            <div class="form-field"><label for="fp-bio">Biography (English)</label><textarea id="fp-bio" rows="3">${escapeHtml(st.founderBio || '')}</textarea></div>
+            <div class="form-field"><label for="fp-bio-hi">Biography (Hindi)</label><textarea id="fp-bio-hi" rows="3">${escapeHtml(st.founderBioHi || '')}</textarea></div>
+          </div>
+          <div id="fp-fb" class="hidden"></div>
+          <div><button type="submit" class="btn btn-primary btn-sm">Save Profile Content</button></div>
+        </form>
+      </div>
+
+      <div class="panel-card" style="margin-bottom:24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <h2 style="margin:0; font-size:1.25rem; color:var(--navy-900);">Social Media Links Plugin — Add / Edit Platform</h2>
+          <button type="button" class="btn btn-outline btn-sm hidden" id="sl-cancel">Cancel Edit</button>
+        </div>
+        <form id="sl-form" class="form-grid" novalidate>
+          <input type="hidden" id="sl-id">
+          <div class="form-grid form-grid-2">
+            <div class="form-field">
+              <label for="sl-preset">Platform Preset / New Platform *</label>
+              <select id="sl-preset">
+                <option value="youtube">YouTube</option>
+                <option value="instagram">Instagram</option>
+                <option value="facebook">Facebook</option>
+                <option value="linkedin">LinkedIn</option>
+                <option value="telegram">Telegram</option>
+                <option value="website">Website</option>
+                <option value="whatsapp">WhatsApp</option>
+                <option value="x">X (Twitter)</option>
+                <option value="github">GitHub</option>
+                <option value="custom">+ Add Custom Social Platform</option>
+              </select>
+            </div>
+            <div class="form-field"><label for="sl-name">Platform Display Name *</label><input id="sl-name" type="text" required value="YouTube"></div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="form-field"><label for="sl-handle">Handle / Button Subtitle</label><input id="sl-handle" type="text" placeholder="@randheer_y4d"></div>
+            <div class="form-field"><label for="sl-url">Profile URL (https://...) *</label><input id="sl-url" type="url" placeholder="https://..."></div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="form-field"><label for="sl-color">Badge Color (Hex)</label><input id="sl-color" type="text" value="#FF0000" maxlength="7"></div>
+            <div class="form-field">
+              <label for="sl-active">Public Visibility</label>
+              <select id="sl-active">
+                <option value="1">Active (Show on Public Profile)</option>
+                <option value="0">Hidden (Draft / Pending Link)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field"><label for="sl-sort">Display Order</label><input id="sl-sort" type="number" min="0" max="9999" value="10"></div>
+          <div id="sl-fb" class="hidden"></div>
+          <button type="submit" class="btn btn-primary" id="sl-submit">Save Social Platform</button>
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Platform &amp; Color</th><th>Handle</th><th>Profile URL</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${socialLinks.map((l) => `
+              <tr>
+                <td><span class="card-cat-badge" style="border-left:5px solid ${escapeHtml(l.badgeColor)};">${escapeHtml(l.platformName)}</span><br><small>${escapeHtml(l.platformKey)} • #${l.sortOrder}</small></td>
+                <td>${escapeHtml(l.handleText || '—')}</td>
+                <td style="max-width:260px; word-break:break-all;">${l.profileUrl ? `<a href="${escapeHtml(safeUrl(l.profileUrl, false))}" target="_blank" rel="noopener noreferrer" style="color:var(--blue-600);">${escapeHtml(l.profileUrl)} ↗</a>` : '<span style="color:var(--grey-500);">No URL added yet</span>'}</td>
+                <td><span class="status-badge ${l.isActive && l.profileUrl ? 'status-active' : 'status-expired'}">${l.isActive && l.profileUrl ? 'Active' : 'Hidden'}</span></td>
+                <td>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="btn btn-outline btn-sm" data-edit-sl="${l.id}">Edit</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-del-sl="${l.id}">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('') || '<tr><td colspan="5" style="text-align:center; padding:20px;">No social links configured yet.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    document.getElementById('fp-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('fp-fb');
+      try {
+        await apiFetch('/api/admin/settings', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            founderRole: document.getElementById('fp-role').value.trim(),
+            founderEducation: document.getElementById('fp-edu').value.trim(),
+            founderSkills: document.getElementById('fp-skills').value.trim(),
+            founderBio: document.getElementById('fp-bio').value.trim(),
+            founderBioHi: document.getElementById('fp-bio-hi').value.trim()
+          })
+        });
+        showFeedback(fb, true, 'Founder profile updated!');
+      } catch (err) {
+        showFeedback(fb, false, err.message);
+      }
+    });
+
+    document.getElementById('sl-preset')?.addEventListener('change', (e) => {
+      const p = presets[e.target.value];
+      if (!p) return;
+      if (p.name) document.getElementById('sl-name').value = p.name;
+      else document.getElementById('sl-name').value = '';
+      document.getElementById('sl-color').value = p.color;
+    });
+
+    document.getElementById('sl-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('sl-fb');
+      const id = document.getElementById('sl-id').value;
+      const payload = {
+        platformKey: document.getElementById('sl-preset').value,
+        platformName: document.getElementById('sl-name').value.trim(),
+        handleText: document.getElementById('sl-handle').value.trim(),
+        profileUrl: document.getElementById('sl-url').value.trim(),
+        badgeColor: document.getElementById('sl-color').value.trim(),
+        isActive: document.getElementById('sl-active').value === '1',
+        sortOrder: Number.parseInt(document.getElementById('sl-sort').value, 10) || 10
+      };
+      try {
+        if (id) {
+          await apiFetch(`/api/admin/social-links/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        } else {
+          await apiFetch('/api/admin/social-links', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        }
+        await refreshAndRender();
+      } catch (err) {
+        showFeedback(fb, false, err.message);
+      }
+    });
+
+    root.querySelectorAll('[data-edit-sl]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const l = socialLinks.find((x) => x.id === Number(btn.dataset.editSl));
+        if (!l) return;
+        document.getElementById('sl-id').value = l.id;
+        document.getElementById('sl-preset').value = presets[l.platformKey] ? l.platformKey : 'custom';
+        document.getElementById('sl-name').value = l.platformName;
+        document.getElementById('sl-handle').value = l.handleText || '';
+        document.getElementById('sl-url').value = l.profileUrl || '';
+        document.getElementById('sl-color').value = l.badgeColor || '#0D6EFD';
+        document.getElementById('sl-active').value = l.isActive ? '1' : '0';
+        document.getElementById('sl-sort').value = l.sortOrder ?? 10;
+        document.getElementById('sl-submit').textContent = 'Save Platform Changes';
+        document.getElementById('sl-cancel').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    document.getElementById('sl-cancel')?.addEventListener('click', () => renderPage('social'));
+
+    root.querySelectorAll('[data-del-sl]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Remove this social media platform?')) return;
+        await apiFetch(`/api/admin/social-links/${btn.dataset.delSl}`, { method: 'DELETE' });
+        await refreshAndRender();
+      });
+    });
+  }
+
   else if (page === 'updates') {
     const sources = ADMIN.overview?.sources || [];
     const allNotifs = ADMIN.overview?.notifications || [];
@@ -931,7 +1117,7 @@ function renderPage(page) {
                 <td>
                   <div style="display:flex; flex-direction:column; gap:5px;">
                     <button type="button" class="btn btn-primary btn-sm" data-save-inq="${i.id}">Save</button>
-                    <a class="btn btn-whatsapp btn-sm" href="https://wa.me/91${escapeHtml(i.mobile)}?text=${encodeURIComponent(`Hello ${i.customerName}, regarding your inquiry (${i.referenceCode}) at Kripansh Cyber Hub:`)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a class="btn btn-whatsapp btn-sm" href="https://wa.me/91${escapeHtml(i.mobile)}?text=${encodeURIComponent(`Hello ${i.customerName}, regarding your inquiry (${i.referenceCode}) at Kripyansh Cyber Hub:`)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
                     <button type="button" class="btn btn-danger btn-sm" data-del-inq="${i.id}">Delete</button>
                   </div>
                 </td>

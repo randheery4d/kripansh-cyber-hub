@@ -1,5 +1,5 @@
 -- ============================================================================
--- Kripansh Cyber Hub & Stationary — PostgreSQL / Supabase Production Schema
+-- Kripyansh Cyber Hub & Stationary — PostgreSQL / Supabase Production Schema
 -- ============================================================================
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
@@ -165,3 +165,18 @@ CREATE TABLE IF NOT EXISTS public.gallery_items (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS idx_gallery_status ON public.gallery_items(status, sort_order);
+
+-- 9. Founder Profile & Social Media Links Plugin
+CREATE TABLE IF NOT EXISTS public.social_links (
+  id BIGSERIAL PRIMARY KEY,
+  platform_name TEXT NOT NULL,
+  platform_key TEXT NOT NULL DEFAULT 'website',
+  handle_text TEXT NOT NULL DEFAULT '',
+  profile_url TEXT NOT NULL DEFAULT '',
+  badge_color TEXT NOT NULL DEFAULT '#0D6EFD',
+  sort_order INT NOT NULL DEFAULT 10,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_social_active ON public.social_links(is_active, sort_order);

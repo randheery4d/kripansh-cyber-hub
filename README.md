@@ -1,4 +1,4 @@
-# कृपांष Cyber Hub & Stationary (Kripansh Cyber Hub & Stationary)
+# कृपयंश Cyber Hub & Stationary (Kripyansh Cyber Hub & Stationary)
 
 **Professional Digital Service Center, Cyber Cafe, Government & Education Information Portal, Creative Studio & Stationery Store**
 

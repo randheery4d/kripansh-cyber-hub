@@ -1,5 +1,5 @@
 /**
- * Kripansh Cyber Hub & Stationary — Cross-Portal Search Module
+ * Kripyansh Cyber Hub & Stationary — Cross-Portal Search Module
  */
 import { escapeHtml, renderServiceCard } from './services.js';
 

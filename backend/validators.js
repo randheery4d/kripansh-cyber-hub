@@ -270,7 +270,7 @@ export function validateServicePayload(body) {
       requiredDocs,
       eligibility,
       processSteps: processSteps.length ? processSteps : [
-        'Verify original documents and eligibility at Kripansh Cyber Hub.',
+        'Verify original documents and eligibility at Kripyansh Cyber Hub.',
         'Scan and prepare digital photo, signature, and PDFs cleanly.',
         'Review on-screen preview and submit via official portal.',
         'Receive official acknowledgement receipt and tracking guidance.'
@@ -334,6 +334,60 @@ export function validateGalleryPayload(body) {
       imageUrl,
       sortOrder,
       status
+    }
+  };
+}
+
+const SOCIAL_PLATFORM_DEFAULTS = {
+  youtube: '#FF0000',
+  instagram: '#E4405F',
+  facebook: '#1877F2',
+  linkedin: '#0A66C2',
+  telegram: '#26A5E4',
+  website: '#0D6EFD',
+  whatsapp: '#16A34A',
+  x: '#0F172A',
+  github: '#1E293B',
+  custom: '#0E4DA4'
+};
+
+export function validateSocialLinkPayload(body) {
+  const errors = [];
+  const platformName = cleanText(body?.platformName ?? body?.platform_name, 50);
+  const rawKey = cleanText(body?.platformKey ?? body?.platform_key, 24).toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  const inferredKey = platformName.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const platformKey = SOCIAL_PLATFORM_DEFAULTS[rawKey]
+    ? rawKey
+    : (SOCIAL_PLATFORM_DEFAULTS[inferredKey] ? inferredKey : 'custom');
+
+  const handleText = cleanText(body?.handleText ?? body?.handle_text, 100);
+  const rawUrl = cleanText(body?.profileUrl ?? body?.profile_url, 500);
+  const profileUrl = rawUrl ? sanitizeUrl(rawUrl) : '';
+  const isActive = body?.isActive === false || body?.isActive === 0 || body?.is_active === 0 || body?.isActive === '0' ? 0 : 1;
+
+  const rawColor = cleanText(body?.badgeColor ?? body?.badge_color, 12);
+  const badgeColor = /^#[0-9a-fA-F]{6}$/.test(rawColor)
+    ? rawColor
+    : (SOCIAL_PLATFORM_DEFAULTS[platformKey] || '#0D6EFD');
+
+  const parsedSort = Number.parseInt(body?.sortOrder ?? body?.sort_order, 10);
+  const sortOrder = Number.isFinite(parsedSort) && parsedSort >= 0 && parsedSort <= 9999 ? parsedSort : 10;
+
+  if (platformName.length < 2) errors.push('Platform name is required (at least 2 characters).');
+  if (rawUrl && !profileUrl) errors.push('Profile URL must start with https:// or http://.');
+  if (isActive && !profileUrl) errors.push('Active social links require a valid https:// or http:// URL.');
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    data: {
+      platformName,
+      platformKey,
+      handleText,
+      profileUrl,
+      badgeColor,
+      sortOrder,
+      isActive
     }
   };
 }

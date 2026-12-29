@@ -1,4 +1,4 @@
-name: Deploy Kripansh Cyber Hub to GitHub Pages
+name: Deploy Kripyansh Cyber Hub to GitHub Pages
 
 on:
   push:

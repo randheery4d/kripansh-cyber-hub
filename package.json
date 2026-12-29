@@ -2,7 +2,7 @@
   "name": "kripansh-cyber-hub",
   "version": "2.0.0",
   "type": "module",
-  "description": "Kripansh Cyber Hub & Stationary — Bilingual Digital Service Center, Govt Information Portal, Auto/Manual Update Engine & RBAC Admin Dashboard",
+  "description": "Kripyansh Cyber Hub & Stationary — Bilingual Digital Service Center, Govt Information Portal, Auto/Manual Update Engine & RBAC Admin Dashboard",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",

@@ -22,8 +22,8 @@ export const CONFIG = {
   maxImageBytes: 5 * 1024 * 1024,
   cookieSecure: process.env.COOKIE_SECURE === 'true',
   business: {
-    nameHindi: 'कृपांष Cyber Hub & Stationary',
-    nameEnglish: 'Kripansh Cyber Hub & Stationary',
+    nameHindi: 'कृपयंश Cyber Hub & Stationary',
+    nameEnglish: 'Kripyansh Cyber Hub & Stationary',
     director: 'Randheer Suman',
     address: 'Amapatti, Darbhanga, Bihar, India – 846009',
     phones: ['9643992254', '8178054916'],
