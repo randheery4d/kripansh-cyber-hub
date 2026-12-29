@@ -1,10 +1,10 @@
 /**
  * Kripyansh Cyber Hub & Stationary — Shared Public Layout & Page Controllers
  */
-import { getLang, setLang, t, applyTranslations } from './language.js';
-import { mountFloatingWhatsapp, buildWhatsappUrl, DEFAULT_HINDI_WA_MSG } from './whatsapp.js';
-import { escapeHtml, safeUrl, renderServiceCard, openServiceModal } from './services.js';
-import { performGlobalSearch } from './search.js';
+import { getLang, setLang, t, applyTranslations } from './language.js?v=20261229';
+import { mountFloatingWhatsapp, buildWhatsappUrl, DEFAULT_HINDI_WA_MSG } from './whatsapp.js?v=20261229';
+import { escapeHtml, safeUrl, renderServiceCard, openServiceModal } from './services.js?v=20261229';
+import { performGlobalSearch } from './search.js?v=20261229';
 
 const PORTAL = {
   services: [],
@@ -1127,20 +1127,25 @@ async function bootstrap() {
   };
 
   let loaded = false;
-  try {
-    const res = await fetch('/api/portal-data', { headers: { Accept: 'application/json' } });
-    const ct = res.headers.get('content-type') || '';
-    if (res.ok && ct.includes('application/json')) {
-      applyPortalData(await res.json());
-      loaded = true;
+  const host = (window.location.hostname || '').toLowerCase();
+  const isStaticOnlyHost = host.endsWith('.github.io') || window.location.protocol === 'file:';
+
+  if (!isStaticOnlyHost) {
+    try {
+      const res = await fetch('/api/portal-data', { headers: { Accept: 'application/json' }, cache: 'no-cache' });
+      const ct = res.headers.get('content-type') || '';
+      if (res.ok && ct.includes('application/json')) {
+        applyPortalData(await res.json());
+        loaded = true;
+      }
+    } catch {
+      // Fallback to bundled static snapshot below
     }
-  } catch {
-    // Fallback to bundled static snapshot below
   }
 
   if (!loaded) {
     try {
-      const snapRes = await fetch('assets/data/portal-snapshot.json', { headers: { Accept: 'application/json' } });
+      const snapRes = await fetch('assets/data/portal-snapshot.json?v=20261229', { headers: { Accept: 'application/json' } });
       if (snapRes.ok) {
         applyPortalData(await snapRes.json());
       }

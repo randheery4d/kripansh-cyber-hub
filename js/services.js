@@ -1,8 +1,8 @@
 /**
  * Kripyansh Cyber Hub & Stationary — Service Directory & Modal Renderer
  */
-import { getLang, t } from './language.js';
-import { buildServiceWhatsappUrl } from './whatsapp.js';
+import { getLang, t } from './language.js?v=20261229';
+import { buildServiceWhatsappUrl } from './whatsapp.js?v=20261229';
 
 export function escapeHtml(str) {
   return String(str ?? '')

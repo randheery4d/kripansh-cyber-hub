@@ -235,7 +235,7 @@ function serveStaticFile(req, res, filePath, isPdf = false) {
     const headers = { 'Content-Type': mime, 'Content-Length': stats.size };
     if (isPdf) {
       headers['Content-Disposition'] = 'inline';
-    } else if (ext === '.html') {
+    } else if (['.html', '.js', '.css', '.json'].includes(ext)) {
       headers['Cache-Control'] = 'no-cache';
     } else {
       headers['Cache-Control'] = 'public, max-age=3600';
