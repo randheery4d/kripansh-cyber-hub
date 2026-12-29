@@ -89,10 +89,14 @@ try {
   const snap = await request(baseUrl, '/assets/data/portal-snapshot.json');
   assert.equal(snap.status, 200);
   assert.ok(snap.json.services.length >= 90 && snap.json.gallery.length >= 9, 'Static fallback snapshot incomplete');
-  assert.ok(Array.isArray(portal.json.socialLinks) && portal.json.socialLinks.length >= 3, 'Expected >= 3 active social links');
-  assert.ok(Array.isArray(snap.json.socialLinks) && snap.json.socialLinks.length >= 3, 'Static snapshot missing socialLinks');
+  assert.ok(Array.isArray(portal.json.socialLinks) && portal.json.socialLinks.length >= 6, 'Expected >= 6 active social links');
+  assert.ok(Array.isArray(snap.json.socialLinks) && snap.json.socialLinks.length >= 6, 'Static snapshot missing 6 socialLinks');
   const socialApi = await request(baseUrl, '/api/social-links');
   assert.equal(socialApi.status, 200);
+  const socialByKey = new Map(socialApi.json.socialLinks.map((s) => [s.platformKey, s.profileUrl]));
+  assert.equal(socialByKey.get('facebook'), 'https://www.facebook.com/share/1JvFJK7QeX/');
+  assert.equal(socialByKey.get('linkedin'), 'https://www.linkedin.com/in/randheer-yadav-464a13411/');
+  assert.equal(socialByKey.get('telegram'), 'https://t.me/Randheer_y4d');
   console.log(`  [PASS] /api/portal-data returned ${portal.json.services.length} services, ${galApi.json.gallery.length} gallery photos, ${socialApi.json.socialLinks.length} social links & snapshot.`);
 
   // 4. Test Inquiry Validation, Honeypot & Sensitive Data Protection

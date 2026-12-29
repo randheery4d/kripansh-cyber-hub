@@ -1,7 +1,7 @@
 /**
  * Kripyansh Cyber Hub & Stationary — Cross-Portal Search Module
  */
-import { escapeHtml, renderServiceCard } from './services.js?v=20261229';
+import { escapeHtml, renderServiceCard } from './services.js?v=20261229b';
 
 export function performGlobalSearch(query, { services, notifications }, renderNotificationCard) {
   const q = String(query || '').trim();

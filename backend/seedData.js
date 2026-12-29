@@ -2823,29 +2823,29 @@ export const SEED_SOCIAL_LINKS = [
   {
     platformName: 'Facebook',
     platformKey: 'facebook',
-    handleText: 'Add Facebook Profile URL',
-    profileUrl: '',
+    handleText: 'Facebook Profile',
+    profileUrl: 'https://www.facebook.com/share/1JvFJK7QeX/',
     badgeColor: '#1877F2',
     sortOrder: 3,
-    isActive: 0
+    isActive: 1
   },
   {
     platformName: 'LinkedIn',
     platformKey: 'linkedin',
-    handleText: 'Add LinkedIn Profile URL',
-    profileUrl: '',
+    handleText: 'randheer-yadav',
+    profileUrl: 'https://www.linkedin.com/in/randheer-yadav-464a13411/',
     badgeColor: '#0A66C2',
     sortOrder: 4,
-    isActive: 0
+    isActive: 1
   },
   {
     platformName: 'Telegram',
     platformKey: 'telegram',
-    handleText: 'Add Telegram Username/URL',
-    profileUrl: '',
+    handleText: '@Randheer_y4d',
+    profileUrl: 'https://t.me/Randheer_y4d',
     badgeColor: '#26A5E4',
     sortOrder: 5,
-    isActive: 0
+    isActive: 1
   },
   {
     platformName: 'Website',

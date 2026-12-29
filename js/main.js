@@ -1,10 +1,10 @@
 /**
  * Kripyansh Cyber Hub & Stationary — Shared Public Layout & Page Controllers
  */
-import { getLang, setLang, t, applyTranslations } from './language.js?v=20261229';
-import { mountFloatingWhatsapp, buildWhatsappUrl, DEFAULT_HINDI_WA_MSG } from './whatsapp.js?v=20261229';
-import { escapeHtml, safeUrl, renderServiceCard, openServiceModal } from './services.js?v=20261229';
-import { performGlobalSearch } from './search.js?v=20261229';
+import { getLang, setLang, t, applyTranslations } from './language.js?v=20261229b';
+import { mountFloatingWhatsapp, buildWhatsappUrl, DEFAULT_HINDI_WA_MSG } from './whatsapp.js?v=20261229b';
+import { escapeHtml, safeUrl, renderServiceCard, openServiceModal } from './services.js?v=20261229b';
+import { performGlobalSearch } from './search.js?v=20261229b';
 
 const PORTAL = {
   services: [],
@@ -1145,7 +1145,7 @@ async function bootstrap() {
 
   if (!loaded) {
     try {
-      const snapRes = await fetch('assets/data/portal-snapshot.json?v=20261229', { headers: { Accept: 'application/json' } });
+      const snapRes = await fetch('assets/data/portal-snapshot.json?v=20261229b', { headers: { Accept: 'application/json' } });
       if (snapRes.ok) {
         applyPortalData(await snapRes.json());
       }
